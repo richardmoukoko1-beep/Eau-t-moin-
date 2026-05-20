@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EAU TÉMOIN — Lis ton eau, lis ta nature</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bleu: #0a3d62;
+    --bleu-clair: #1e6fa8;
+    --cyan: #17a2b8;
+    --vert: #1a7a4a;
+    --vert-clair: #2ecc71;
+    --orange: #e67e22;
+    --rouge: #c0392b;
+    --or: #f0c040;
+    --blanc: #f4f9ff;
+    --gris: #8fa3b1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bleu);
+    color: var(--blanc);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* FOND ANIMÉ */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(23,162,184,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(26,122,74,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(30,111,168,0.2) 0%, transparent 50%);
+    animation: bgPulse 8s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes bgPulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+  }
+
+  /* VAGUES */
+  .waves {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    z-index: 0;
+    opacity: 0.15;
+  }
+
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: -100%;
+    width: 300%;
+    height: 80px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cpath d='M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 L1200,80 L0,80 Z' fill='%2317a2b8'/%3E%3C/svg%3E") repeat-x;
+    background-size: 600px 80px;
+  }
+
+  .wave1 { animation: waveMove 12s linear infinite; bottom: 0; opacity: 0.6; }
+  .wave2 { animation: waveMove 18s linear infinite reverse; bottom: 10px; opacity: 0.4; }
+  .wave3 { animation: waveMove 24s linear infinite; bottom: 20px; opacity: 0.2; }
+
+  @keyframes waveMove {
+    0% { left: -100%; }
+    100% { left: 0%; }
+  }
+
+  /* LAYOUT */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 120px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 32px 0 28px;
+    animation: fadeDown 0.8s ease;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo-icon {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 20px rgba(23,162,184,0.6));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff, var(--cyan), var(--or));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .header .tagline {
+    font-size: 0.9rem;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+    opacity: 0.9;
+  }
+
+  /* INTRO */
+  .intro-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(23,162,184,0.3);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: rgba(244,249,255,0.85);
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-card strong {
+    color: var(--cyan);
+  }
+
+  /* FORM CARD */
+  .form-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease 0.3s both;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--or);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* PARAMETRE */
+  .param-block {
+    margin-bottom: 22px;
+  }
+
+  .param-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+
+  .param-label .emoji { font-size: 1.1rem; }
+
+  .param-desc {
+    font-size: 0.8rem;
+    color: var(--gris);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  /* SLIDER */
+  .slider-wrap {
+    position: relative;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.15);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--bleu-clair));
+    border: 3px solid white;
+    box-shadow: 0 2px 10px rgba(23,162,184,0.5);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:active {
+    transform: scale(1.2);
+  }
+
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--gris);
+    margin-top: 4px;
+  }
+
+  .slider-value {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+    margin-top: 4px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* SELECT */
+  select {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    color: white;
+    font-size: 0.95rem;
+    font-family: 'Source Sans 3', sans-serif;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2317a2b8' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  select option { background: var(--bleu); color: white; }
+
+  /* BOUTON ANALYSER */
+  .btn-analyser {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--cyan), var(--bleu-clair));
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Source Sans 3', sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(23,162,184,0.4);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.8s ease 0.5s both;
+  }
+
+  .btn-analyser::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 60%;
+    height: 200%;
+    background: rgba(255,255,255,0.15);
+    transform: skewX(-20deg);
+    transition: left 0.4s;
+  }
+
+  .btn-analyser:hover::before { left: 150%; }
+  .btn-analyser:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(23,162,184,0.6); }
+  .btn-analyser:active { transform: translateY(0); }
+
+  /* RÉSULTAT */
+  #resultat {
+    display: none;
+    animation: fadeUp 0.6s ease;
+    margin-top: 24px;
+  }
+
+  .score-card {
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .score-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(10px, 10px); }
+  }
+
+  .score-emoji {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 8px;
+    animation: bounce 0.6s ease;
+  }
+
+  @keyframes bounce {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .score-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .score-num {
+    font-size: 3rem;
+    font-weight: 900;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .score-sub {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* JAUGE */
+  .jauge-wrap {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    height: 14px;
+    margin: 16px 0 8px;
+    overflow: hidden;
+  }
+
+  .jauge-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    background: linear-gradient(90deg, var(--rouge), var(--orange), var(--or), var(--vert-clair));
+  }
+
+  /* MESSAGE BIODIVERSITÉ */
+  .bio-card {
+    background: rgba(255,255,255,0.06);
+    border-left: 4px solid var(--cyan);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .bio-card .bio-titre {
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* DÉTAIL PARAMÈTRES */
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .detail-item {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .detail-item .d-emoji { font-size: 1.4rem; }
+  .detail-item .d-label { font-size: 0.7rem; color: var(--gris); text-transform: uppercase; letter-spacing: 1px; margin: 4px 0 2px; }
+  .detail-item .d-val { font-size: 0.9rem; font-weight: 700; }
+  .detail-item .d-status { font-size: 0.72rem; margin-top: 3px; }
+
+  /* CONSEIL */
+  .conseil-card {
+    background: rgba(240,192,64,0.1);
+    border: 1px solid rgba(240,192,64,0.3);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .conseil-card .c-titre {
+    color: var(--or);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  /* PARTAGE */
+  .share-section {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .share-titre {
+    font-size: 0.8rem;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .share-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .btn-share {
+    flex: 1;
+    max-width: 160px;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-wa {
+    background: #25D366;
+    color: white;
+  }
+
+  .btn-fb {
+    background: #1877F2;
+    color: white;
+  }
+
+  .btn-share:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+  /* BTN RECOMMENCER */
+  .btn-reset {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    color: var(--gris);
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-reset:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px 0 8px;
+    font-size: 0.75rem;
+    color: rgba(143,163,177,0.6);
+    line-height: 1.8;
+  }
+
+  .footer strong { color: var(--cyan); opacity: 0.8; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(23,162,184,0.3), transparent);
+    margin: 20px 0;
+  }
+
+  /* COULEURS SCORE */
+  .score-excellent { background: linear-gradient(135deg, rgba(26,122,74,0.4), rgba(46,204,113,0.2)); border: 1px solid rgba(46,204,113,0.4); }
+  .score-bon { background: linear-gradient(135deg, rgba(23,162,184,0.3), rgba(30,111,168,0.2)); border: 1px solid rgba(23,162,184,0.4); }
+  .score-moyen { background: linear-gradient(135deg, rgba(230,126,34,0.3), rgba(240,192,64,0.15)); border: 1px solid rgba(230,126,34,0.4); }
+  .score-mauvais { background: linear-gradient(135deg, rgba(192,57,43,0.4), rgba(230,126,34,0.2)); border: 1px solid rgba(192,57,43,0.4); }
+
+  /* LOADING */
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    font-size: 0.9rem;
+    color: var(--cyan);
+  }
+
+  .loading .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(23,162,184,0.2);
+    border-top-color: var(--cyan);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="waves">
+  <div class="wave wave1"></div>
+  <div class="wave wave2"></div>
+  <div class="wave wave3"></div>
+</div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="logo-icon">💧</span>
+    <h1>EAU TÉMOIN</h1>
+    <p class="tagline">Lis ton eau · Lis ta nature</p>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <strong>L'eau que tu bois parle.</strong> Elle révèle l'état de ta forêt, de ton fleuve, de ta biodiversité. Entre les caractéristiques de ton eau ci-dessous pour découvrir ce qu'elle dit de ton environnement.
+  </div>
+
+  <!-- FORMULAIRE -->
+  <div class="form-card">
+    <div class="form-title">🔬 Analyse ton eau</div>
+
+    <!-- TURBIDITÉ -->
+    <div class="param-block">
+      <div class="param-label"><span class="emoji">🌊</span> Turbidité (clarté de l'eau)</div>
+      <div class="param-desc">Regarde ton eau dans un verre en verre ou bouteille transparente</div>
+      <select id="turbidite">
+        <option value="">— Choisir —</option>
+        <option value="1">💎 Eau parfaitement claire et transparente</option>
+        <option value="2">🥛 Légèrement trouble, voile visible</option>
+        <option value="3">☁️ Eau trouble, on ne voit pas le fond</option>
+        <option value="4">🟤 Eau très trouble ou colorée (marron, vert)</option>
+      </select>
+    </div>
+
+    <!-- ODEUR -->
+    <div class="param-block">
+      <div class="param-label"><span class="emoji">👃</span> Odeur de l'eau</div>
+      <div class="param-desc">Sens l'eau directement dans le récipient</div>
+      <select id="odeur">
+        <option value="">— Choisir —</option>
+        <option value="1">✅ Aucune odeur — eau neutre</option>
+        <option value="2">🌿 Légère odeur de terre ou végétation</option>
+        <option value="3">🐟 Odeur de poisson ou vase</option>
+        <option value="4">⚠️ Odeur chimique, d'égout ou de soufre</option>
+      </select>
+    </div>
+
+    <!-- pH -->
+    <div class="param-block">
+      <div class="param-label"><span class="emoji">⚗️</span> pH approximatif</div>
+      <div class="param-desc">Utilise une bandelette pH ou ton estimation (eau de pluie ≈ 6, fleuve ≈ 7, puits ≈ 7-8)</div>
+      <div class="slider-wrap">
+        <input type="range" id="ph" min="4" max="9" step="0.5" value="7"
+          oninput="document.getElementById('ph-val').textContent = this.value">
+        <div class="slider-labels">
+          <span>4 (acide)</span>
+          <span>6.5–8.5 ✓</span>
+          <span>9 (basique)</span>
+        </div>
+        <div class="slider-value" id="ph-val">7</div>
+      </div>
+    </div>
+
+    <!-- TEMPÉRATURE -->
+    <div class="param-block">
+      <div class="param-label"><span class="emoji">🌡️</span> Température estimée (°C)</div>
+      <div class="param-desc">Eau ambiante ≈ 25–28°C au Congo. Eau chaude au soleil peut dépasser 32°C</div>
+      <div class="slider-wrap">
+        <input type="range" id="temp" min="15" max="40" step="1" value="26"
+          oninput="document.getElementById('temp-val').textContent = this.value + '°C'">
+        <div class="slider-labels">
+          <span>15°C</span>
+          <span>25–30°C ✓</span>
+          <span>40°C</span>
+        </div>
+        <div class="slider-value" id="temp-val">26°C</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOUTON -->
+  <button class="btn-analyser" onclick="analyser()">
+    💧 Analyser mon eau
+  </button>
+
+  <!-- LOADING -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    Analyse en cours...
+  </div>
+
+  <!-- RÉSULTAT -->
+  <div id="resultat">
+
+    <div class="divider"></div>
+
+    <!-- SCORE -->
+    <div class="score-card" id="score-card">
+      <span class="score-emoji" id="score-emoji"></span>
+      <div class="score-label" id="score-label"></div>
+      <div class="score-num" id="score-num"></div>
+      <div class="score-sub">Score de santé environnementale / 100</div>
+      <div class="jauge-wrap">
+        <div class="jauge-bar" id="jauge-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- DÉTAIL PARAMÈTRES -->
+    <div class="details-grid" id="details-grid"></div>
+
+    <!-- MESSAGE BIODIVERSITÉ -->
+    <div class="bio-card">
+      <div class="bio-titre">🌿 Ce que ton eau dit à la biodiversité</div>
+      <div id="bio-message"></div>
+    </div>
+
+    <!-- CONSEIL -->
+    <div class="conseil-card">
+      <div class="c-titre">💡 Ce que tu peux faire</div>
+      <div id="conseil-message"></div>
+    </div>
+
+    <!-- PARTAGE -->
+    <div class="share-section">
+      <div class="share-titre">Partage ce résultat</div>
+      <div class="share-btns">
+        <button class="btn-share btn-wa" onclick="partagerWA()">
+          📱 WhatsApp
+        </button>
+        <button class="btn-share btn-fb" onclick="partagerFB()">
+          📘 Facebook
+        </button>
+      </div>
+    </div>
+
+    <button class="btn-reset" onclick="reinitialiser()">↩ Tester une autre eau</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <strong>EAU TÉMOIN</strong> — Projet de sensibilisation environnementale<br>
+    Par Richard Moukoko Kiyama · Expert en traitement de l'eau<br>
+    Dans le cadre de l'appel à projets <strong>Renatura Congo</strong> 2026<br>
+    <br>
+    📞 064 064 054 · richardmoukoko1@gmail.com
+  </div>
+
+</div>
+
+<script>
+function getScore() {
+  const turb = parseInt(document.getElementById('turbidite').value) || 0;
+  const odeur = parseInt(document.getElementById('odeur').value) || 0;
+  const ph = parseFloat(document.getElementById('ph').value);
+  const temp = parseFloat(document.getElementById('temp').value);
+
+  if (!turb || !odeur) return null;
+
+  // Score turbidité (0-25)
+  const sTurb = [0, 25, 18, 10, 2][turb];
+
+  // Score odeur (0-25)
+  const sOdeur = [0, 25, 20, 10, 2][odeur];
+
+  // Score pH (0-25) — optimal 6.5–8.5 OMS
+  let sPH = 0;
+  if (ph >= 6.5 && ph <= 8.5) sPH = 25;
+  else if (ph >= 6 && ph < 6.5) sPH = 18;
+  else if (ph > 8.5 && ph <= 9) sPH = 15;
+  else if (ph < 6) sPH = 8;
+
+  // Score température (0-25) — optimal 20-30°C
+  let sTemp = 0;
+  if (temp >= 20 && temp <= 28) sTemp = 25;
+  else if (temp > 28 && temp <= 32) sTemp = 18;
+  else if (temp > 32 && temp <= 36) sTemp = 10;
+  else if (temp > 36) sTemp = 4;
+  else if (temp < 20) sTemp = 20;
+
+  return {
+    total: sTurb + sOdeur + sPH + sTemp,
+    sTurb, sOdeur, sPH, sTemp,
+    turb, odeur, ph, temp
+  };
+}
+
+function getNiveau(score) {
+  if (score >= 80) return { classe: 'score-excellent', emoji: '🌿', label: 'Eau Saine', couleur: '#2ecc71' };
+  if (score >= 55) return { classe: 'score-bon', emoji: '💧', label: 'Eau Acceptable', couleur: '#17a2b8' };
+  if (score >= 30) return { classe: 'score-moyen', emoji: '⚠️', label: 'Eau Préoccupante', couleur: '#e67e22' };
+  return { classe: 'score-mauvais', emoji: '🚨', label: 'Eau Dangereuse', couleur: '#c0392b' };
+}
+
+function getBioMessage(s) {
+  const { total, turb, odeur, ph, temp } = s;
+
+  if (total >= 80) {
+    return "Cette eau témoigne d'un écosystème en bonne santé. Les poissons du fleuve proche respirent bien, les berges sont probablement protégées par une végétation dense, et la forêt riveraine filtre naturellement les eaux de ruissellement. <strong>C'est un trésor à protéger.</strong>";
+  }
+  if (total >= 55) {
+    return "Ton eau montre des signes modérés de stress environnemental. La biodiversité aquatique est probablement présente mais fragilisée. Certains poissons sensibles comme les <em>silures</em> ou les <em>tilapias</em> commencent à souffrir. La végétation riveraine est peut-être partiellement dégradée.";
+  }
+  if (total >= 30) {
+    if (turb >= 3) return "La turbidité élevée indique une <strong>érosion importante des berges</strong> — les forêts riveraines sont probablement défrichées. Les poissons suffoquent : leurs branchies s'obstruent. Les espèces les plus sensibles ont déjà disparu de cette zone.";
+    if (odeur >= 3) return "L'odeur révèle une <strong>pollution organique ou chimique</strong> sérieuse. Des activités humaines non contrôlées (lessive, déchets, agriculture) contaminent cet écosystème. La vie aquatique est gravement menacée.";
+    return "Cette eau porte les cicatrices d'une nature blessée. La biodiversité aquatique est sévèrement touchée. Les espèces végétales filtrant naturellement l'eau ont probablement disparu de cette zone.";
+  }
+  return "Cette eau est un <strong>signal d'alarme sévère</strong> pour l'écosystème. À ce niveau, les poissons meurent, les oiseaux aquatiques fuient, les plantes aquatiques disparaissent. C'est l'image d'une biodiversité en état d'urgence. L'eau est également <strong>dangereuse pour la santé humaine</strong>.";
+}
+
+function getConseil(s) {
+  const { total, turb, odeur, ph } = s;
+
+  if (total >= 80) {
+    return "✅ Protège cette source ! Évite d'y jeter des déchets ou d'utiliser des produits chimiques à proximité. Parle de sa qualité autour de toi — c'est une richesse commune. Si c'est une eau de consommation, elle peut tout de même nécessiter une désinfection simple.";
+  }
+  if (total >= 55) {
+    return "⚠️ Ne consomme pas cette eau sans traitement. Pour la boire : fais-la bouillir 10 minutes minimum ou utilise un filtre. Signale la situation aux autorités locales ou à la SNDE. Évite d'y laver des vêtements avec des détergents.";
+  }
+  if (total >= 30) {
+    return "🚨 Cette eau est impropre à la consommation et au bain des enfants. Alerte ton quartier et les autorités. La dégrader davantage (déchets, lessives) aggrave la situation pour tout le monde en aval. Cherche une source alternative.";
+  }
+  return "🆘 N'utilise pas cette eau. Elle présente un danger immédiat pour ta santé et celle de ta famille. Contacte d'urgence les services de santé locaux et la SNDE. Cette situation nécessite une intervention collective immédiate.";
+}
+
+function getDetailStatut(val, max, seuils) {
+  const pct = val / max;
+  if (pct >= 0.8) return { txt: 'Bon ✅', couleur: '#2ecc71' };
+  if (pct >= 0.55) return { txt: 'Moyen ⚠️', couleur: '#e67e22' };
+  return { txt: 'Préoccupant 🚨', couleur: '#c0392b' };
+}
+
+function analyser() {
+  const s = getScore();
+  if (!s) {
+    alert('Veuillez sélectionner la turbidité et l\'odeur de l\'eau.');
+    return;
+  }
+
+  // Affichage loading
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('resultat').style.display = 'none';
+
+  setTimeout(() => {
+    document.getElementById('loading').style.display = 'none';
+
+    const niveau = getNiveau(s.total);
+    const scoreCard = document.getElementById('score-card');
+    scoreCard.className = 'score-card ' + niveau.classe;
+    document.getElementById('score-emoji').textContent = niveau.emoji;
+    document.getElementById('score-label').textContent = niveau.label;
+    document.getElementById('score-num').textContent = s.total;
+
+    // Jauge animée
+    setTimeout(() => {
+      document.getElementById('jauge-bar').style.width = s.total + '%';
+    }, 100);
+
+    // Détails paramètres
+    const turbLabels = ['', 'Claire 💎', 'Légèrement trouble', 'Trouble ☁️', 'Très trouble 🟤'];
+    const odeurLabels = ['', 'Aucune ✅', 'Légère 🌿', 'Vase/poisson 🐟', 'Chimique ⚠️'];
+
+    const details = [
+      { emoji: '🌊', label: 'Turbidité', val: turbLabels[s.turb], score: s.sTurb, max: 25 },
+      { emoji: '👃', label: 'Odeur', val: odeurLabels[s.odeur], score: s.sOdeur, max: 25 },
+      { emoji: '⚗️', label: 'pH', val: s.ph.toString(), score: s.sPH, max: 25 },
+      { emoji: '🌡️', label: 'Température', val: s.temp + '°C', score: s.sTemp, max: 25 },
+    ];
+
+    document.getElementById('details-grid').innerHTML = details.map(d => {
+      const st = getDetailStatut(d.score, d.max, null);
+      return `<div class="detail-item">
+        <div class="d-emoji">${d.emoji}</div>
+        <div class="d-label">${d.label}</div>
+        <div class="d-val">${d.val}</div>
+        <div class="d-status" style="color:${st.couleur}">${st.txt}</div>
+      </div>`;
+    }).join('');
+
+    // Messages
+    document.getElementById('bio-message').innerHTML = getBioMessage(s);
+    document.getElementById('conseil-message').innerHTML = getConseil(s);
+
+    // Afficher résultat
+    document.getElementById('resultat').style.display = 'block';
+    document.getElementById('resultat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Sauvegarder pour partage
+    window._dernierScore = s.total;
+    window._dernierNiveau = niveau.label;
+
+  }, 1200);
+}
+
+function partagerWA() {
+  const score = window._dernierScore || '?';
+  const niveau = window._dernierNiveau || '';
+  const msg = `💧 *EAU TÉMOIN* — J'ai analysé mon eau !\n\n🏆 Score : ${score}/100 — ${niveau}\n\n🌿 Mon eau révèle l'état de ma biodiversité locale.\n\nTeste toi aussi : ${window.location.href}`;
+  window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg));
+}
+
+function partagerFB() {
+  window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href));
+}
+
+function reinitialiser() {
+  document.getElementById('turbidite').value = '';
+  document.getElementById('odeur').value = '';
+  document.getElementById('ph').value = 7;
+  document.getElementById('ph-val').textContent = '7';
+  document.getElementById('temp').value = 26;
+  document.getElementById('temp-val').textContent = '26°C';
+  document.getElementById('resultat').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
